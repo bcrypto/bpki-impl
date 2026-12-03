@@ -1,0 +1,6 @@
+flask
+requests
+flask-bootstrap
+flask-sqlalchemy
+gunicorn
+psycopg[binary]

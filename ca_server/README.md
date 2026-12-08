@@ -1,20 +1,5 @@
-Run CA server
--------------
 
-### Terminal 1
-```
-$ ngrok http 5000
-```
-Copy https url from ngrok and paste it in `./app/bpki/static/js/index.js` (variable `api_url`).
-
-### Terminal 2
-
-Make sure postgresql is running.
-```
-$ gunicorn -w 4 --bind 0.0.0.0:5000 wsgi:app
-```
-
-Open in browser url from ngrok.
+## Run on host
 
 Preparations
 ------------
@@ -24,9 +9,6 @@ See instructions in [github.com/bcrypto/bee2evp](https://github.com/bcrypto/bee2
 
 ### Install gunicorn. 
 See instructions in [docs.gunicorn.org](https://docs.gunicorn.org/en/stable/install.html).
-
-### Install ngrok. 
-See instructions in [ngrok.com](https://ngrok.com).
 
 ### Python $\ge$ 3.6
 ```
@@ -56,6 +38,8 @@ $ bash setup.sh
 $ python wsgi.py
 ```
 
+## Run on Docker
+
 ### Docker
 Install docker and docker-compose
 - Linux
@@ -64,7 +48,7 @@ $ sudo apt install docker-compose
 ```
 Build docker image:
 ```
-$ docker-compose build bpki_ca
+$ docker-compose build --progress=plain bpki_ca
 ```
 Start server:
 ```

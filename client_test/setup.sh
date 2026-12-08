@@ -1,5 +1,7 @@
 #!/bin/bash
 
+mkdir -p answers
+
 # install dumpasn1b to answers
 bash dumpasn1b.sh
 

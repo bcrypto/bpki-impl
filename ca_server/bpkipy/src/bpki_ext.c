@@ -1,4 +1,5 @@
 #include "bpki_ext.h"
+#include <openssl/x509v3.h>
 
 ASN1_SEQUENCE(BPKIRevokeReq) = {
     ASN1_SIMPLE(BPKIRevokeReq, issuer, X509_NAME),

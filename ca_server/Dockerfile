@@ -20,7 +20,7 @@ RUN echo "host all  all    0.0.0.0/0  md5" >> /etc/postgresql/16/main/pg_hba.con
 # And add ``listen_addresses`` to ``/etc/postgresql/16/main/postgresql.conf``
 RUN echo "listen_addresses='*'" >> /etc/postgresql/16/main/postgresql.conf
 
-COPY app/user/up.sql /init.sql
+COPY app/user/up.sql /docker.sql
 
 COPY requirements.txt ./
 COPY bpkipy/ /bpkipy/

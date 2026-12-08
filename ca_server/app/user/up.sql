@@ -1,3 +1,4 @@
+SET ROLE docker;
 DROP TABLE IF EXISTS certificate;
 CREATE TABLE certificate (
   id SERIAL PRIMARY KEY,

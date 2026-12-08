@@ -24,15 +24,18 @@ if [ "$USER_EXISTS" != "1" ]; then
     fi
 
     echo "Инициализация базы данных и пользователя..." 
+
     # Создание пользователя и базы данных
     su - postgres -c "psql -c \"CREATE USER $DB_USER WITH PASSWORD '$DB_PASSWORD';\""
     su - postgres -c "psql -c \"CREATE DATABASE $DB_NAME OWNER $DB_USER;\""
     su - postgres -c "psql -c \"GRANT ALL PRIVILEGES ON DATABASE $DB_NAME TO $DB_USER;\""
+    su - postgres -c "psql -c \"GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO $DB_USER;\""
+    su - postgres -c "psql -c \"GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO $DB_USER;\""
 
     # Выполнение готового SQL-скрипта
-    if [ -f /init.sql ]; then
-        echo "Выполнение init.sql..."
-        su - postgres -c "psql -d $DB_NAME -f /init.sql"
+    if [ -f /docker.sql ]; then
+        echo "Выполнение docker.sql..."
+        su - postgres -c "psql -d $DB_NAME -f /docker.sql"
     fi
 fi
 

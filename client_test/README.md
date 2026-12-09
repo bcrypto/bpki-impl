@@ -19,3 +19,6 @@ $ source ../../path/to/bee2evp/scripts/env.sh
 ```
 bash setup.sh
 ```
+### Set client OpenSSL config
+Change path to Bee2evp library in the fie `openssl.cfg` (item `dynamic_path` in 
+`[bee2evp_section]`).

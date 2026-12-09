@@ -17,6 +17,22 @@ Start server:
 $ docker compose up bpki_ca
 ```
 
+### Troubleshooting
+If you see errors like `$'\r': command not found` you need to set git to use 
+LF line endings:
+```
+git config --global core.autocrlf input
+```
+And then clear index and rebuild your working directory:
+```
+git rm --cached -r .
+git reset --hard
+```
+To wipe database settings you can clear docker volume:
+```
+docker-compose down -v bpki_ca
+```
+
 ### Database administration on image
 Connect to docker image with terminal:
 ```commandline

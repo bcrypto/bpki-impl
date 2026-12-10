@@ -3,11 +3,12 @@ rem ===========================================================================
 rem \brief Создание модельных УЦ и выпуск модельных сертификатов
 rem \project bpki/demo
 rem \created 2018.01.09
-rem \version 2020.11.25
+rem \version 2024.06.18
 rem \remark Контейнеры с личными ключами конфигурируются по правилам BPKI.
 rem \thanks[GeneralizedTime] https://stackoverflow.com/questions/203090/
 rem how-do-i-get-rem current-datetime-on-the-windows-command-line-in-a-
 rem   suitable-format
+rem \remark CA1 использует нестандартные параметры params384.
 rem ===========================================================================
 
 echo == Initializing PKI ======================================================
@@ -28,8 +29,7 @@ echo == 1 Generating Params ===================================================
 openssl genpkey -genparam -algorithm bign -pkeyopt params:bign-curve256v1 ^
   -out out/params256
 
-openssl genpkey -genparam -algorithm bign -pkeyopt params:bign-curve384v1 ^
-  -out out/params384
+copy /b /y params384 out\params384 > nul
 
 openssl genpkey -genparam -algorithm bign -pkeyopt params:bign-curve512v1 ^
   -out out/params512
@@ -90,8 +90,7 @@ md certs 2> nul
 cd ..
 cd ..
 
-openssl genpkey -paramfile out/params384 ^
-  -pkeyopt enc_params:specified -out out/ca1/privkey_plain
+openssl genpkey -paramfile out/params384 -out out/ca1/privkey_plain
 
 call decode out/ca1/privkey_plain > nul
 
@@ -128,7 +127,7 @@ cd ..
 cd ..
 
 openssl genpkey -paramfile out/params256 -pkeyopt enc_params:cofactor ^
--out out/ca2/privkey_plain
+  -out out/ca2/privkey_plain
 
 call decode out/ca2/privkey_plain > nul
 
@@ -136,7 +135,7 @@ openssl pkcs8 -in out/ca2/privkey_plain -topk8 ^
   -v2 belt-kwp256 -v2prf belt-hmac -iter 10000 ^
   -passout pass:ca2ca2ca2 -out out/ca2/privkey
 
-call decode out/ca1/privkey > nul
+call decode out/ca2/privkey > nul
 
 openssl req -new -utf8 -nameopt multiline,utf8 -config ./cfg/ca2.cfg ^
   -key out/ca2/privkey -passin pass:ca2ca2ca2 -out out/ca2/csr -batch
@@ -163,7 +162,16 @@ call :Create tls 1095
 call :Create opra 730
 call :Create agca1 1095
 
-echo == 6 Revoking opra (for OCSP testing) ====================================
+echo 00 > out\tsa\tsaserial
+
+echo == 6 Issue CRL (ca0) =====================================================
+
+openssl ca -gencrl -name ca0 -key ca0ca0ca0 -crlhours 1 ^
+  -crlexts crlexts -out out/ca0/crl1 -batch 2> nul
+
+call decode out/ca0/crl1 > nul
+
+echo == 7 Revoking opra (for OCSP testing) ====================================
 
 copy /b /y out\opra\cert.* out\opra\cert0.* > nul
 
@@ -180,7 +188,7 @@ openssl ca -gencrl -name ca1 -key ca1ca1ca1 -crlhours 1 ^
 
 call decode out/ca1/crl2 > nul
 
-echo == 7 Creating opra again =================================================
+echo == 8 Creating opra again =================================================
 
 call :Create opra 730
 

@@ -3,7 +3,7 @@ rem ===========================================================================
 rem \brief Запрос и ответ TSA = TimeStamp Authority
 rem \project bpki/demo
 rem \created 2018.01.10
-rem \version 2018.01.23
+rem \version 2024.07.22
 rem \pre Выполнен скрипт setup.cmd.
 rem \remark ТSA = СШВ = Служба штампов времени
 rem \remark Выпускаются две пары "запрос - ответ": лаконичная и подробная.
@@ -13,13 +13,16 @@ rem \remark Ответ TSA представляет собой контейне�
 rem   - cтатус обработки,
 rem   - штамп времени -- контейнер типа SignedData. 
 rem Штамп времени как SignedData включает 4 подписанных атрибута: contentType, 
-rem MessageDigest, SigningCertificate, SigningTime. 
-rem Первые два атрибута rem обязательны по правилам СТБ 34.101.23-cms. 
-rem Третий атрибут описывает описывает хэш-значение сертификата TSA. 
+rem MessageDigest, SigningCertificateV2, SigningTime.
+rem Первые два атрибута обязательны по правилам СТБ 34.101.78-cms. 
+rem Третий атрибут описывает хэш-значение сертификата TSA. 
 rem Четвертый атрибут имеет мало смысла (время уже указано в штампе),
 rem но подавить его через командную строку нельзя.
-rem \warning В текущей редакции СТБ 34.101.ts требуется использовать не 
-rem SigningCertificate, а SigningCertificateV2.
+rem \remark По умолчанию вместо SigningCertificateV2 используется атрибут 
+rem SigningCertificate, и этот атрибут строится с помощью хэш-функции sha1.
+rem Для включения SigningCertificateV2 следует настроить конфигурационный 
+rem файл: в поле ess_cert_id_alg секции [tsa] следует указать имя 
+rem альтернативной хэш-функции.
 rem ===========================================================================
 
 echo == Testing TSA Services ==================================================
@@ -53,7 +56,7 @@ openssl ts -verify -queryfile out/tsa/req1.tsq -in out/tsa/resp1.tsr ^
 
 echo -- 4 TSA Request2 ---------------------
 
-openssl ts -query -data tsa.cmd -bash512 -out out/tsa/req2.tsq -cert > nul
+openssl ts -query -data tsa.cmd -bash512 -out out/tsa/req2.tsq -cert 2> nul
 
 dumpasn1b -z -cdumpasn1by.cfg out/tsa/req2.tsq out/tsa/req2.txt 2> nul
 

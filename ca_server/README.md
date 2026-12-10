@@ -17,6 +17,10 @@ Start server:
 $ docker compose up bpki_ca
 ```
 
+### Connect to server
+Client should use URL `http://localhost:5000/bpki/service-name` to connect.
+Names of services are related to section 10.2 of BPKI specification.
+
 ### Troubleshooting
 If you see errors like `$'\r': command not found` you need to set git to use 
 LF line endings:

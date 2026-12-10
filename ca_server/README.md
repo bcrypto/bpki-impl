@@ -20,6 +20,10 @@ $ docker compose up bpki_ca
 ### Connect to server
 Client should use URL `http://localhost:5000/bpki/service-name` to connect.
 Names of services are related to section 10.2 of BPKI specification.
+Additionally service `/healthcheck` is available to check server status,
+services `/crl0` and `crl1` are available to get CRLs of Root and Intermediate 
+CA, and service `/tsa2` is used for full timestamp response, while `/tsa` is 
+used for short requests and responses.  
 
 ### Troubleshooting
 If you see errors like `$'\r': command not found` you need to set git to use 
